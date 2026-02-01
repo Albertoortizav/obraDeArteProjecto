@@ -7,18 +7,53 @@
 
 import SwiftUI
 
+
+
+import SwiftUI
+
+
+
 struct ContentView: View {
+
+
+
+    @State var listaObrasArte = ObraDeArte.listaObras
+
+
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
+
+           TabView {
+               VistaGaleria(listaObras: $listaObrasArte)
+
+                  .tabItem {
+
+                      Label("Galería", systemImage: "photo")
+
+                  }
+
+
+
+               GraficaGaleria()
+
+                  .tabItem {
+
+                      Label("Gráficas", systemImage: "chart.bar")
+
+                  }
+
+       }
+
     }
+
 }
 
+
+
 #Preview {
-    ContentView()
+
+       ContentView()
+
 }
+
+
